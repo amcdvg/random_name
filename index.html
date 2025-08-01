@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seleccionador Aleatorio de Nombres</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #fafafb 0%, #ededef 50%);
+            color: white;
+            padding: 5px 0;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+         .form-title {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+            font-weight: 600;
+            font-size: 1.5rem;
+            position: relative;
+        }
+
+        .form-title::after {
+            content: '';
+            display: block;
+            width: 380px;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            margin: 0.5rem auto 0;
+            border-radius: 3px;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+        }
+        
+        .content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex-grow: 1;
+            padding: 20px;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .name-container {
+            width: 100%;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .name-display {
+            font-size: 3rem;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px 0;
+            transition: all 0.3s;
+            color: #333;
+        }
+        
+        .final-name {
+            font-size: 4rem;
+            font-weight: bold;
+            color: #2575fc;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+            width: 100%;
+        }
+        
+        button {
+            padding: 15px 40px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        #selectBtn {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(106, 17, 203, 0.4);
+        }
+        
+        #selectBtn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(106, 17, 203, 0.6);
+        }
+        
+        #resetBtn {
+            background: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 65, 108, 0.4);
+        }
+        
+        #resetBtn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 65, 108, 0.6);
+        }
+        
+        .stats-container {
+            width: 100%;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .stat-box {
+            text-align: center;
+            padding: 15px;
+            min-width: 200px;
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #6a11cb;
+            margin: 10px 0;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-size: 1.1rem;
+        }
+        
+        #allSelectedMsg {
+            color: #ff416c;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-top: 20px;
+            display: none;
+        }
+        
+        @media (max-width: 768px) {
+            .name-display {
+                font-size: 2rem;
+                height: 150px;
+            }
+            
+            .final-name {
+                font-size: 2.5rem;
+            }
+            
+            button {
+                padding: 12px 25px;
+                font-size: 1rem;
+            }
+            
+            .stat-value {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-image">
+            <img src="ge1 (1) (1).png"  >
+        </div>
+
+        <h2 class="form-title"></h2>
+    </div>
+    
+    <div class="content">
+        <div class="name-container">
+            <div id="nameDisplay" class="name-display">
+                Presiona "Seleccionar" para comenzar
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button id="selectBtn">Seleccionar</button>
+            <button id="resetBtn">Reiniciar</button>
+        </div>
+        
+        <div class="stats-container">
+            <div class="stat-box">
+                <div class="stat-label">Total de Nombres</div>
+                <div class="stat-value" id="totalNames">0</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">Seleccionados</div>
+                <div class="stat-value" id="selectedCount">0</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">Disponibles</div>
+                <div class="stat-value" id="availableCount">0</div>
+            </div>
+        </div>
+        
+        <div id="allSelectedMsg">
+            ¡Todos los nombres han sido seleccionados!
+        </div>
+    </div>
+
+    <script>
+        // Variables globales
+        let allNames = [];
+        let selectedNames = {};
+        let animationInterval;
+        let animationDuration = 50; // ms entre cambios de nombre durante la animación
+        let animationTotalTime = 2000; // ms total de la animación
+        
+        // Elementos del DOM
+        const nameDisplay = document.getElementById('nameDisplay');
+        const selectBtn = document.getElementById('selectBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const selectedCountSpan = document.getElementById('selectedCount');
+        const totalNamesSpan = document.getElementById('totalNames');
+        const availableCountSpan = document.getElementById('availableCount');
+        const allSelectedMsg = document.getElementById('allSelectedMsg');
+        
+        // Cargar datos del archivo JSON
+        const jsonData = [
+                {"N°":"1","Nombre Completo":"Alexander Moreno Córdoba","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1088312612","Teléfono":"3217747415","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 22 # 8-52, apartamento 402","Barrio":"Centro","Comuna":"Centro","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"2","Nombre Completo":"Daniela Vanegas Gómez","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1088320235","Teléfono":"3168641439","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 22 # 8-52, apartamento 402","Barrio":"Centro","Comuna":"Centro","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"3","Nombre Completo":"Felipe Duarte Chacón","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1088308854","Teléfono":"3104584879","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Mz 2 Cs 24","Barrio":"Villasantana","Comuna":"Oriente","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"4","Nombre Completo":"Juan Gabriel Giraldo","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"10032422","Teléfono":"3043893844","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 24 Número 2 - 26","Barrio":"San Jorge","Comuna":"Río Otún","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"5","Nombre Completo":"Maria Jose Quiroga","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1088346987","Teléfono":"3175547318","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Carrera 24 No 21-86","Barrio":"Boston","Comuna":"Bostón","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"6","Nombre Completo":"David Cifuentes Ortiz","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1088828659","Teléfono":"3005304913","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 37 #13-108 conjunto Niza 1","Barrio":"Niza","Comuna":"Centro","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"7","Nombre Completo":"Ana Milena Morales Villada","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42018238","Teléfono":"3127059036","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Cr 3 # 21 B 12","Barrio":"San Jorge","Comuna":"Otun","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"8","Nombre Completo":"Luz Fanny Ortiz","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42142225","Teléfono":"3146559419","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 37 #13-108 conjunto Niza 1","Barrio":"Niza","Comuna":"Centro","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"9","Nombre Completo":"Marilyn Quintero Osorno","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1088354383","Teléfono":"3215654385","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Mz 5 casa 8","Barrio":"Galán","Comuna":"Río otun","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"10","Nombre Completo":"Luz Marina Morales","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"41917788","Teléfono":"3187548620","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Carrera 24 no 21-86","Barrio":"Boston","Comuna":"Boston","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"11","Nombre Completo":"Alcibiades Quiroga","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"7549739","Teléfono":"3206096522","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Carrera 24 no 21-86","Barrio":"Boston","Comuna":"Boston","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"12","Nombre Completo":"Manuela Velasquez","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1088350157","Teléfono":"3113965149","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Carrera 3 No 25-62","Barrio":"San Jorge","Comuna":"Centro","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"13","Nombre Completo":"David Patiño","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1088344251","Teléfono":"3105969202","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Carrera 3 No 25-62","Barrio":"San Jorge","Comuna":"Centro","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"14","Nombre Completo":"Viviana Zapata","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42162809","Teléfono":"3234916095","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 22 bis # 1b01","Barrio":"San Jorge","Comuna":"Rio otun","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"15","Nombre Completo":"Mario López","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"13065214","Teléfono":"3148975994","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 22 bis # 1b01","Barrio":"San Jorge","Comuna":"Rio otun","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"16","Nombre Completo":"Erika Yurany Eusse Palacio","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1093535972","Teléfono":"3116827247","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Cra 3 con 21","Barrio":"Centro","Comuna":"Centro","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"17","Nombre Completo":"Andrés Felipe Rincón Sabogal","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1088332631","Teléfono":"3147226668","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Mz c casa 14 Urb Piamonte","Barrio":"Piamonte","Comuna":"Dosquebradas","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"18","Nombre Completo":"Luis Alberto Herrera Arroyave","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"7520799","Teléfono":"3113633304","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Carrera 2 Bis 36-59 apto 201","Barrio":"Cañarte","Comuna":"Rio otun","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"19","Nombre Completo":"María Paulina Ruiz Echeverry","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"25192133","Teléfono":"3155694087","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Carrera 2 Bis 36-59 apto 201","Barrio":"Cañarte","Comuna":"Rio otun","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"20","Nombre Completo":"Libia Noreña","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"34053818","Teléfono":"3113672760","Inscrito en infoMIRA":"No","InfoMIRA activo":"","Dirección":"Calle 43 3 -22","Barrio":"Las palmas","Comuna":"Rio otun","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"21","Nombre Completo":"Amparo Arenas","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42051045","Teléfono":"3016718049","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 23 2-69","Barrio":"San jorge","Comuna":"Rio otun","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"22","Nombre Completo":"María Nancy Cano Murillo","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42064077","Teléfono":"3046390018","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Carrera 14 casa 142.b","Barrio":"El plumón","Comuna":"Cuba","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"23","Nombre Completo":"Nora Luz Correa","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42136417","Teléfono":"3203265010","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Sector villa amparo casa 34","Barrio":"Tribunas","Comuna":"Tribunas","Horario asistencia del culto":"7:00 am","Observación":"No","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"24","Nombre Completo":"María Ruth Cano Murillo","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"34054737","Teléfono":"3145193383","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Carrera 8 4-16","Barrio":"Villavicencio","Comuna":"Villavicencio","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"25","Nombre Completo":"Maria Del Carmen Cardona","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"24948787","Teléfono":"3145015603","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Mz 29 casa 6","Barrio":"Chico restrepo","Comuna":"Oriente","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"26","Nombre Completo":"Leonardo Parra Cubides","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1088279664","Teléfono":"3042300909","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Mz 5 Cs 9","Barrio":"Hernando Vélez Marulanda","Comuna":"Oriente","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"27","Nombre Completo":"Diana María Ramírez Meza","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42134369","Teléfono":"3218177941","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Manzana M Casa 8","Barrio":"El Cardal Cuba","Comuna":"San Joaquín","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"28","Nombre Completo":"Samanta Londoño Velásquez","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1004701784","Teléfono":"3104111049","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"cra 3bis #28-52","Barrio":"1 de Mayo","Comuna":"Río Otún","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"29","Nombre Completo":"Jason Anduquia Durán","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"9866458","Teléfono":"3137600038","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Manzana M Casa 8","Barrio":"El Cardal","Comuna":"San Joaquín","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"30","Nombre Completo":"Adelaida Londoño Amaya","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1113650129","Teléfono":"3003307965","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"CLL 38 #3B - 74","Barrio":"Bayron Gaviria","Comuna":"Río otun","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"31","Nombre Completo":"Yesenia Herrera Valencia","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1088036917","Teléfono":"3217905643","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"M A C 13","Barrio":"Santiago Londoño","Comuna":"Comuna 2 Dosquebradas","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"32","Nombre Completo":"Luz Consuelo Bedoya","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42070490","Teléfono":"3174212153","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 30 No 4-29","Barrio":"05/01/2025","Comuna":"Centro","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"33","Nombre Completo":"Jhonatan Javier Henao Lujan","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1088294227","Teléfono":"3113262767","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"CRA 2da #25-12","Barrio":"Centro","Comuna":"Río Otún","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"34","Nombre Completo":"Hermer Fabian Moreno","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"105681182","Teléfono":"3145574326","Inscrito en infoMIRA":"","InfoMIRA activo":"Si","Dirección":"Calle 33 no 5-70","Barrio":"San camilo","Comuna":"Centro","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"35","Nombre Completo":"Nury Salazar","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"10110531480","Teléfono":"3115323665","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 33 No 5-70","Barrio":"San camilo","Comuna":"Centro","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"36","Nombre Completo":"Valeria López","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1004775365","Teléfono":"3024553570","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Mirador llano grande","Barrio":"Llano grande","Comuna":"Parque industrial","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"37","Nombre Completo":"Carlos Antonio Hinestroza Benitez","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1087549199","Teléfono":"3225930810","Inscrito en infoMIRA":"No","InfoMIRA activo":"","Dirección":"Vereda el Guayabal","Barrio":"Guayabal","Comuna":"Pendiente","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"38","Nombre Completo":"Katherine Salazar","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1117015717","Teléfono":"3148170634","Inscrito en infoMIRA":"No","InfoMIRA activo":"","Dirección":"Calle 38 # 6-25","Barrio":"Centro","Comuna":"Centro","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"39","Nombre Completo":"Rosa Magnolia Jaramillo","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"24659349","Teléfono":"3228224388","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 38 #6-25","Barrio":"Centro","Comuna":"Centro","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"40","Nombre Completo":"Gimel Urriago Rios","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1088239019","Teléfono":"3044638406","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Mz 32 casa 9 poblado 2","Barrio":"Poblado","Comuna":"Poblado","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"41","Nombre Completo":"Consuelo Paz","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42092501","Teléfono":"3164220246","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 24  No 1-32","Barrio":"San Jorge","Comuna":"Orio Otun","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"42","Nombre Completo":"Mateo Gallego","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1088029932","Teléfono":"3195635054","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Mirador llano grande","Barrio":"Mirador llano grande","Comuna":"Parque industrial","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"43","Nombre Completo":"Maira Lucely Bastidas Melo","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1085275706","Teléfono":"3142520642","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"CRA 2da #25-12","Barrio":"Centro","Comuna":"Río Otún","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"44","Nombre Completo":"Leidy Santa Ospina","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1088284233","Teléfono":"3136121974","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Mz 32 casa 9 poblado 2","Barrio":"Poblado","Comuna":"Poblado","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"45","Nombre Completo":"Juliana Roman","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1053779266","Teléfono":"3142103100","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 11 bis No 25b-64","Barrio":"Rosales","Comuna":"Centro","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"46","Nombre Completo":"Diana Valdez","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1053782538","Teléfono":"3205575447","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Carrera 23 Bis No 17-37","Barrio":"San Luis","Comuna":"Boston","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"47","Nombre Completo":"Luz Mary Bedoya","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42065026","Teléfono":"3128136060","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Carrera 1 Bis No 19b 65","Barrio":"Salazar Londoño","Comuna":"Río otun","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"48","Nombre Completo":"Cesar Salazar","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"10195727","Teléfono":"3226977106","Inscrito en infoMIRA":"No","InfoMIRA activo":"","Dirección":"Calle 38 #6-25","Barrio":"Centro","Comuna":"Centro","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"49","Nombre Completo":"José Albeiro Gómez","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"10088959","Teléfono":"3135219527","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Carrera 1 No 19B -65","Barrio":"Salazar Londoño","Comuna":"Río otun","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"50","Nombre Completo":"Carlos Rivas","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"6119042","Teléfono":"3025257975","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Carrera 13 a Calle 27 -34","Barrio":"Centenario","Comuna":"Boston","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"51","Nombre Completo":"Juan David Gomez Soto","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1088311701","Teléfono":"3142534580","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Cra 11 # 7ae-10","Barrio":"Kennedy","Comuna":"Oriente","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"52","Nombre Completo":"Brayan Camilo Alzate","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1088317168","Teléfono":"3014012146","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"cra 3b 28 51","Barrio":"1 de mayo","Comuna":"Rio otun","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"53","Nombre Completo":"Tatiana Carvajal","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1004775331","Teléfono":"3023643353","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 3E #7-35","Barrio":"Alfonso López","Comuna":"Oriente","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"54","Nombre Completo":"Mary Luz Bedoya Vargas","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42122419","Teléfono":"3332370671","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"La Florida Las granjas","Barrio":"La Florida","Comuna":"Corregimiento Florida","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"55","Nombre Completo":"Rosa Amelia Orrego","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"29915111","Teléfono":"3103677789","Inscrito en infoMIRA":"No","InfoMIRA activo":"","Dirección":"Calle 8 #6-59","Barrio":"Corosito","Comuna":"Villa Santana","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"56","Nombre Completo":"Daniel Reyes Sánchez","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1004668965","Teléfono":"3127048557","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Fincas Mirador de Llano grande Vda la Renta","Barrio":"Parque Industrial","Comuna":"La palmilla","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"57","Nombre Completo":"Consuelo Perez","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42062973","Teléfono":"3184173757","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 19 4-07","Barrio":"Centro","Comuna":"Centro","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"58","Nombre Completo":"María Fanny Tapiero","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42068055","Teléfono":"3127248979","Inscrito en infoMIRA":"Si","InfoMIRA activo":"","Dirección":"Manzana 12 casa 9","Barrio":"Bello horizonte","Comuna":"Cuba","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"59","Nombre Completo":"Maria Del Socorro Garcia Velasquez","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"34059671","Teléfono":"3006523694","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 20 6-64","Barrio":"Edificio seguros Bolívar","Comuna":"Centro","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"60","Nombre Completo":"Milton Garces","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"10001000","Teléfono":"3158332375","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Carrera 6 bis #36 b 18","Barrio":"02/01/2025","Comuna":"Centro","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"61","Nombre Completo":"Carlos Acosta Villegas","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"4453834","Teléfono":"3134421791","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Carrera 7 # 34 - 24 torre 3","Barrio":"Primero de febrero","Comuna":"Centro","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"62","Nombre Completo":"María Rocío Salazar Pelaez","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"25192342","Teléfono":"3002514760","Inscrito en infoMIRA":"No","InfoMIRA activo":"","Dirección":"Calle 13 8-61 piso 2","Barrio":"La libertad","Comuna":"Centro","Horario asistencia del culto":"5:00 pm","Observación":"No puede estar activa en InfoMIRA por problemas personales","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"63","Nombre Completo":"Johanna Hoyos Duque","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"24398134","Teléfono":"3136152381","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 23 3-07","Barrio":"Río otun","Comuna":"Centro","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"64","Nombre Completo":"Luz Marina Agudelo Martinez","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42007612","Teléfono":"3217113765","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Carrera 2 #20-53","Barrio":"San Antonio","Comuna":"Centro","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"65","Nombre Completo":"Guillermo Lacerna","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"10113543","Teléfono":"3117038106","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 24 4-15","Barrio":"San jorge","Comuna":"Otun","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"66","Nombre Completo":"Libia Valencia Cardona","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"24479972","Teléfono":"3113127803","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 63 # 14-80","Barrio":"La glorieta","Comuna":"Cuba","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"67","Nombre Completo":"Magnolia Correa Tapaszco","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1088267180","Teléfono":"3104481413","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Kilómetro 8","Barrio":"Via armenia","Comuna":"No sabe","Horario asistencia del culto":"7:00 am","Observación":"No conoce la comuna","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"68","Nombre Completo":"Fabricación Alexander Jimenez","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"91288329","Teléfono":"3216095765","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Carrera 7 12-64","Barrio":"Centro","Comuna":"Centro","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"69","Nombre Completo":"Fanny Salazar Marulanda","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"24296146","Teléfono":"3146911351","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Manzana 14 casa 31 jardín 2 etapa","Barrio":"Jardín 2 etapa","Comuna":"Jardín","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"70","Nombre Completo":"Marta Luliana Velzquez Toro","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42085664","Teléfono":"3028314652","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 22 1b 11","Barrio":"San jorge","Comuna":"Río del otun","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"71","Nombre Completo":"Jorge Hoyos","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"10016498","Teléfono":"3027113858","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 22 1b 11","Barrio":"San jorge","Comuna":"Río del otun","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"72","Nombre Completo":"Marta Ligia Echeverry","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"43504501","Teléfono":"3145292763","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Dosquebradas","Barrio":"Villaroble bloque 1 apto 203","Comuna":"Alameda","Horario asistencia del culto":"7:00 am","Observación":"Está haciendo el 1x 10","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"73","Nombre Completo":"Orfanery González Gallego","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42079046","Teléfono":"3126679238","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Cra 37 No 29 - 59","Barrio":"Palmar de villaverde","Comuna":"Poblado","Horario asistencia del culto":"7:00 am","Observación":"Está haciendo el 1 x 10","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"74","Nombre Completo":"Adriana María  Ladino Villada","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42111554","Teléfono":"3136352372","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 20 No 2-11","Barrio":"San Jorge","Comuna":"Rio Otun","Horario asistencia del culto":"7:00 am","Observación":"Está haciendo el 1 x 10","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"75","Nombre Completo":"Ancizar Cardona Cardona","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"14889074","Teléfono":"3163669199","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Cra 2 No 2 - 11","Barrio":"Salazar Londoño","Comuna":"Rio Otún","Horario asistencia del culto":"7:00 am","Observación":"Está haciendo el 1 x 10","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"76","Nombre Completo":"Sandra Leonel Rios","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42013129","Teléfono":"3052365199","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Carrera 5 No calle 42 a 04","Barrio":"Los Constructores","Comuna":"Centro","Horario asistencia del culto":"7:00 am","Observación":"Hace 1 x 10","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"77","Nombre Completo":"María Celmira Ramirez De Parra","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42058005","Teléfono":"3118581267","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 29 con 2da","Barrio":"Xxx","Comuna":"Rio Otún","Horario asistencia del culto":"7:00 am","Observación":"Está haciendo el 1 x 10","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"78","Nombre Completo":"Margarita Jaramillo Restrepo","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"24625883","Teléfono":"3132681457","Inscrito en infoMIRA":"Si","InfoMIRA activo":"No","Dirección":"Cra 15 no 178 - interior 12","Barrio":"Esperanza Galacia","Comuna":"Galicia antigua carrilera","Horario asistencia del culto":"7:00 am","Observación":"No hace el 1 x 10","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"79","Nombre Completo":"Angela Alexandra Vargas Vásquez","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"68291280","Teléfono":"3165824515","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Carrera 22 #1 b 10","Barrio":"San Jorge","Comuna":"Centro","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"80","Nombre Completo":"Jose Luis Sarmiento Ramírez","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"6770204","Teléfono":"31146279","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Carrera 22 #1 b1p","Barrio":"San Jorge","Comuna":"Centro","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"81","Nombre Completo":"Jessica Tatiana Rico Sanchez","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1004718566","Teléfono":"3234949995","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 63 5 30, BLQ 6 APTO 501 CONJUNTO HORIZONTE","Barrio":"Parque industrial","Comuna":"","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"82","Nombre Completo":"German Gutierrez","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"10073408","Teléfono":"3013206851","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Carrera 26","Barrio":"Rio","Comuna":"Otun","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"83","Nombre Completo":"Julian Mejia","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1151953303","Teléfono":"3175091032","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Cr 6 #27-33","Barrio":"Centro","Comuna":"Centro","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"84","Nombre Completo":"José Didier Castrillon","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"10107796","Teléfono":"3215308221","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"CRA 1 #18-23","Barrio":"Santa Teresita","Comuna":"Centro","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"85","Nombre Completo":"Leucadio Vanegas","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"16217737","Teléfono":"3182712622","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Carrera 4 # 29B -29","Barrio":"Primero de Mayo","Comuna":"Centro","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"86","Nombre Completo":"Martha Liliana Velasquez","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42007294","Teléfono":"3218374960","Inscrito en infoMIRA":"No","InfoMIRA activo":"","Dirección":"Calle 25 #1-41","Barrio":"San Jorge","Comuna":"Rio otun","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"87","Nombre Completo":"Paola Andrea Ortegon Quintero","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"66729191","Teléfono":"3189434590","Inscrito en infoMIRA":"No","InfoMIRA activo":"","Dirección":"Centro","Barrio":"Centro","Comuna":"Centro","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"88","Nombre Completo":"María Del Pilar Piedrahita","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1088033504","Teléfono":"3182896343","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"CLL 34 #14-69","Barrio":"Guadalupe","Comuna":"Dosquebradas","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"89","Nombre Completo":"Martha Vallejo","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1088017096","Teléfono":"3218374960","Inscrito en infoMIRA":"No","InfoMIRA activo":"","Dirección":"Calle 25 #1-41","Barrio":"San Jorge","Comuna":"Rio otun","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"90","Nombre Completo":"Guillermo Cortes","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"13442576","Teléfono":"3003319005","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Barrio la habana cuba mz dp casa 9","Barrio":"Cuba","Comuna":"Cuba","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"91","Nombre Completo":"Claudia Calle","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42101849","Teléfono":"3233306709","Inscrito en infoMIRA":"No","InfoMIRA activo":"","Dirección":"CLL 22 #8-22","Barrio":"Centeo","Comuna":"Centro","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"92","Nombre Completo":"Martha Lucia Muñoz","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42000038","Teléfono":"3105261953","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Carrera 2 23-08","Barrio":"San Jorge","Comuna":"Centro","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"93","Nombre Completo":"Luz Maria Ramirez","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42054262","Teléfono":"3136473515","Inscrito en infoMIRA":"No","InfoMIRA activo":"","Dirección":"Manzana 7 casa 3","Barrio":"La Esneda","Comuna":"1","Horario asistencia del culto":"7:00 pm","Observación":"Desea aprender a ingresar a infomira","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"94","Nombre Completo":"Martha Cecilia Marín","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"30298580","Teléfono":"6063502762","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Mz 25 casa 17","Barrio":"Tejares de la loma 2","Comuna":"Comuna 10","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"95","Nombre Completo":"Luz Marina González","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42081416","Teléfono":"3205139270","Inscrito en infoMIRA":"No","InfoMIRA activo":"","Dirección":"Calle 21 #10-46","Barrio":"Centro","Comuna":"Centro","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"96","Nombre Completo":"Fruz Elena Restrepo","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"21463461","Teléfono":"3023507326","Inscrito en infoMIRA":"No","InfoMIRA activo":"","Dirección":"Calle 29 #4-62","Barrio":"1 de mayo","Comuna":"Centro","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"97","Nombre Completo":"Karen Johana Salcedo","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1053859518","Teléfono":"3202620114","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Km 6 vía Pereira-Armenia","Barrio":"Vereda","Comuna":"Tribunas corregimiento","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"98","Nombre Completo":"Hasbleidy Ospina","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1070594672","Teléfono":"3046830245","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Cl 16 bis 17 b 21","Barrio":"Mejia robledo","Comuna":"Boston","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"99","Nombre Completo":"Maria Gloria Velasquez Colorado","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42106799","Teléfono":"3106029284","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"CRA 3 #35-47","Barrio":"Cañarte","Comuna":"Rio Otun","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"100","Nombre Completo":"Carme Gómez Claros","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"26500149","Teléfono":"3137361142","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 23 #2-57","Barrio":"San Jorge","Comuna":"Centro","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"101","Nombre Completo":"José Antonio Ruiz","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"10003257","Teléfono":"3218251827","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Carrera 1 oficial 17-54","Barrio":"San teresita","Comuna":"Orio otun","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"102","Nombre Completo":"Erik Mendeztorres","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"89008296","Teléfono":"3186485592","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Bloque 2 apto 897","Barrio":"Altavista","Comuna":"San juaquin","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"103","Nombre Completo":"Daniela Aponte Torres","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1088344504","Teléfono":"3226219349","Inscrito en infoMIRA":"Si","InfoMIRA activo":"No","Dirección":"Cra 2#22-19","Barrio":"San Jorge","Comuna":"Rio otun","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"104","Nombre Completo":"Diana Carolina Noreña","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1088241165","Teléfono":"3148222477","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 23 #2-57","Barrio":"San Jorge","Comuna":"Centro","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"105","Nombre Completo":"Lili Montenegro","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"39584798","Teléfono":"3103221560","Inscrito en infoMIRA":"No","InfoMIRA activo":"","Dirección":"Cl 16 bis n 17 b 21","Barrio":"Mejia robledo","Comuna":"Boston","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"106","Nombre Completo":"Luisa Fernanda Mejia","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1054916461","Teléfono":"3135522166","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Molivento de las villas 2","Barrio":"Molinos","Comuna":"Dosquebradas","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"107","Nombre Completo":"Jesús Montoya","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"10119627","Teléfono":"3157678545","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 26 #5-03","Barrio":"El lago","Comuna":"Centro","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"108","Nombre Completo":"Luz Marina Mejía Ocampo","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"24390704","Teléfono":"3246666147","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"CRA 2 #25-45","Barrio":"San Jorge","Comuna":"Rio Otun","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"109","Nombre Completo":"Adriana Patricia Torres","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42105568","Teléfono":"3053057117","Inscrito en infoMIRA":"No","InfoMIRA activo":"","Dirección":"Cra 2#22-19","Barrio":"San Jorge","Comuna":"Rio otun","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"110","Nombre Completo":"Samantha Ospina","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1089103881","Teléfono":"3103221560","Inscrito en infoMIRA":"No","InfoMIRA activo":"","Dirección":"Cl 16 bis n 17 b21","Barrio":"Mejia robledo","Comuna":"Boston","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"111","Nombre Completo":"Norbey Moreno Arias","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"93435106","Teléfono":"3107691322","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 23 2-57","Barrio":"San jorge","Comuna":"Centro","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"112","Nombre Completo":"Anderson Vergara Grajales","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1088328607","Teléfono":"3135522166","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Molivento de las villas 2","Barrio":"Molinos","Comuna":"Dosquebradas","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"113","Nombre Completo":"Martha Inés Restrepo","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"34005706","Teléfono":"3103880827","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 23 4-28","Barrio":"Centro","Comuna":"Centro","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"114","Nombre Completo":"Jhon Alexander Gómez","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"10143058","Teléfono":"3104712622","Inscrito en infoMIRA":"No","InfoMIRA activo":"","Dirección":"Calle 22 #8-22","Barrio":"Centro","Comuna":"Centro","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"115","Nombre Completo":"Maria Ucaris Vasquez","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42057776","Teléfono":"3173295445","Inscrito en infoMIRA":"No","InfoMIRA activo":"","Dirección":"Cra 3 # 2b - 07","Barrio":"San Camilo","Comuna":"Río otun","Horario asistencia del culto":"7:00 pm","Observación":"Le  gustaria inscribirse en info \nMIRA","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"116","Nombre Completo":"María Romelia Espinosa Villa","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42092166","Teléfono":"3145810269","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"CRA 3 CON Calle 24 #3-31","Barrio":"San Jorge","Comuna":"Rio Otun","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"117","Nombre Completo":"Gloria Inés Hurtado","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42074449","Teléfono":"3136164164","Inscrito en infoMIRA":"No","InfoMIRA activo":"","Dirección":"Esneda","Barrio":"Esneda","Comuna":"Rio otun","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"118","Nombre Completo":"José Miguel Zuluaga Aristizábal","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"10223333","Teléfono":"3007430760","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 23 4-28","Barrio":"Centro","Comuna":"Centr","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"119","Nombre Completo":"Duberney Gonzalez Guzman","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1089930405","Teléfono":"3233293303","Inscrito en infoMIRA":"Si","InfoMIRA activo":"","Dirección":"San Vicente bajo","Barrio":"Villa santana","Comuna":"Villa santana","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"120","Nombre Completo":"Dora Díaz Guevara","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42118399","Teléfono":"3163349877","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Cr 28 #6","Barrio":"El centro","Comuna":"Centro","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"121","Nombre Completo":"Stephania Vallejo","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1088826836","Teléfono":"3007616655","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Cra 5 #17-62","Barrio":"Centro","Comuna":"Centro","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"122","Nombre Completo":"Jeny Milena Mina","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"66834032","Teléfono":"3002745047","Inscrito en infoMIRA":"No","InfoMIRA activo":"","Dirección":"Calle 31 #10-b11","Barrio":"Centro","Comuna":"Centro","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"123","Nombre Completo":"Ercilia Córdoba Cardona","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"40730049","Teléfono":"3115804640","Inscrito en infoMIRA":"No","InfoMIRA activo":"","Dirección":"Calle 22 bis # 2-22","Barrio":"San Jorge","Comuna":"Rio Otún","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"124","Nombre Completo":"Ingrid Xiomara Mina","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1088826787","Teléfono":"3002745047","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 31 #10-b11","Barrio":"Centro","Comuna":"Centro","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"125","Nombre Completo":"Beatriz Elena García Arias","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42132531","Teléfono":"3103985552","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Cra 5 #17-62 apto 401","Barrio":"Centro","Comuna":"Centro","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"126","Nombre Completo":"Doralba Andrade Rayo","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"31007793","Teléfono":"3146106712","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Cra 9 # 31 - 30","Barrio":"1 de Febrero","Comuna":"Centro","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"127","Nombre Completo":"Alexander Varón Salazar","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"18609644","Teléfono":"3155341071","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Cra 9 # 31 - 30","Barrio":"1 de Febrero","Comuna":"Centro","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"128","Nombre Completo":"Noe Lozano Perez","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1088361063","Teléfono":"3043335192","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 22 Cra 2","Barrio":"Centro","Comuna":"Río Otun","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"129","Nombre Completo":"Julieta Jaramillo","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42100532","Teléfono":"3122373899","Inscrito en infoMIRA":"Si","InfoMIRA activo":"No","Dirección":"M 22C19","Barrio":"El Remanso","Comuna":"Villa Santana","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"130","Nombre Completo":"Marcela Gonzalez Jaramillo","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1112775754","Teléfono":"3163295069","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"carrera 1 oficial no 17-59 piso 1","Barrio":"Santa Teresita","Comuna":"Centro","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"131","Nombre Completo":"Juane Esteban Cifuentes Ortiz","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1004700750","Teléfono":"3135513920","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 37 #13-108","Barrio":"Niza I","Comuna":"Centro","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"132","Nombre Completo":"Olga Ricaute Guzmán","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42053996","Teléfono":"3103854488","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"M 2 C 23","Barrio":"La Macarena","Comuna":"","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"133","Nombre Completo":"Daniela Ramirez","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1088020800","Teléfono":"3126332282","Inscrito en infoMIRA":"No","InfoMIRA activo":"","Dirección":"Calle 33 5-70","Barrio":"San Camilo","Comuna":"Centro","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"134","Nombre Completo":"Diana María Giraldo Cardona","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42118827","Teléfono":"3136587972","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 37 13-108","Barrio":"Niza 1","Comuna":"Centro","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"135","Nombre Completo":"Nubia Amparo Florez","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"41561392","Teléfono":"3103528294","Inscrito en infoMIRA":"No","InfoMIRA activo":"","Dirección":"Mz 11 casa 26","Barrio":"Perla del sur","Comuna":"Cuba","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"136","Nombre Completo":"Blanca Lilia Palacios","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"24545093","Teléfono":"3146107275","Inscrito en infoMIRA":"No","InfoMIRA activo":"","Dirección":"Cuba","Barrio":"2500 lotes","Comuna":"Libertadores","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"137","Nombre Completo":"Valentina Bermudez","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1089598833","Teléfono":"3117417304","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Cra 15 23b -18 1 piso","Barrio":"Centenario","Comuna":"Boston","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"138","Nombre Completo":"Nidia Rosa Hernández","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"24537939","Teléfono":"3226374969","Inscrito en infoMIRA":"No","InfoMIRA activo":"","Dirección":"Mz 4 casa 12","Barrio":"2500 lotes","Comuna":"Cuba","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"139","Nombre Completo":"Alejandra Arenas Agudelo","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1088309726","Teléfono":"3143928631","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Cra 15 23b -18 3 piso","Barrio":"Centenario","Comuna":"Boston","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"140","Nombre Completo":"Yanet Muñoz Alegria","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"51941668","Teléfono":"3206323451","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Cra 7 11-57 apartamento 502","Barrio":"Centro","Comuna":"Centro","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"141","Nombre Completo":"Ana María Rojas Arango","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1088267406","Teléfono":"3217796679","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Cra 22 19b-32","Barrio":"Boston","Comuna":"Boston","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"142","Nombre Completo":"Aminta Inés Alegría","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"22373234","Teléfono":"3206323451","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Cra 7 11-57 apartamento 502","Barrio":"Centro","Comuna":"Centro","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"143","Nombre Completo":"Gloria Inés Colorado Serna","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42061952","Teléfono":"3146680490","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"La Lorena 4","Barrio":"La Lorena 4","Comuna":"Boston","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"144","Nombre Completo":"Nora Inés Gonzales Castro","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42074340","Teléfono":"3116255647","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 18 # 3182 blociudad Pereira manza1 blo 1 apto 102","Barrio":"San Luis","Comuna":"Boston","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"145","Nombre Completo":"Alejandra  Grisales  Muñoz","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42119271","Teléfono":"3128481110","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 30 bis #2A-17","Barrio":"José  Martí","Comuna":"Río Otún","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"146","Nombre Completo":"Liliana  Patricia  Colorado Gómez","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42094860","Teléfono":"3207558993","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Cra 3 bis #32 B-63","Barrio":"San camilo","Comuna":"Río Otún","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"147","Nombre Completo":"María  Jesus  Marín Guzmán","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42005748","Teléfono":"3206478204","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle  11#4-23 bajos","Barrio":"Bavaria","Comuna":"Río Otún","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"148","Nombre Completo":"Isabella Restrepo Giraldo","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1089096520","Teléfono":"3215812375","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Cra 21a #24-83","Barrio":"Venecia","Comuna":"Boston","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"149","Nombre Completo":"José Ovidio Ibargüen Castañeda","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"94356148","Teléfono":"3022027880","Inscrito en infoMIRA":"Si","InfoMIRA activo":"No","Dirección":"Cra 5 #23-32","Barrio":"Lago","Comuna":"Centro","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"150","Nombre Completo":"Nidia López","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"49769188","Teléfono":"3117839692","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 24#1-38","Barrio":"San Jorge","Comuna":"Rio otun","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"151","Nombre Completo":"Carlos Redon","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"10110483","Teléfono":"3248274277","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 24#1-38","Barrio":"San jorge","Comuna":"Centro","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"152","Nombre Completo":"Dahianna López Gutiérrez","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1004718658","Teléfono":"3053477051","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Cra. 1Bis No. 19B - 65","Barrio":"Salazar Londoño","Comuna":"Rio Otún","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"153","Nombre Completo":"Sandra Milena López Bedoya","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42121871","Teléfono":"3117472580","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 10. No. 1N - 102 Apto 303 SAKABUMA","Barrio":"La Graciela","Comuna":"1","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"154","Nombre Completo":"Victor Hugo Idarraga Franco","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"18505829","Teléfono":"3137785931","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Manzana B  Casa 12 Barrio","Barrio":"Barrio Cachipay Pereira","Comuna":"Poblado","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"155","Nombre Completo":"Jhon Anderson López Bedoya","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"10032911","Teléfono":"3216183859","Inscrito en infoMIRA":"No","InfoMIRA activo":"","Dirección":"Car. 1 Bis  No. 19 B 65","Barrio":"Salazar Londoño","Comuna":"Rio Otún","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"156","Nombre Completo":"Germán Eduardo Londoño López","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"10275604","Teléfono":"3105384376","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 10. No. 1N - 102. Apto. 303. SAKABUMA","Barrio":"La Graciela Dosquebradas","Comuna":"1","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"157","Nombre Completo":"Isabella Londoño López","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1128906187","Teléfono":"3022251933","Inscrito en infoMIRA":"No","InfoMIRA activo":"","Dirección":"Calle 10. 1N - 102. Apto. 303. SAKABUMA","Barrio":"La Graciela","Comuna":"1","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"158","Nombre Completo":"Claudia Elena Diez Ceballos","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42079503","Teléfono":"3113032549","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Mz C cs 19","Barrio":"Poblado 1","Comuna":"Poblado","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"159","Nombre Completo":"Alejandro Díaz Villamil","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1088308988","Teléfono":"3146819427","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 19 No. 9 - 50 Edf. Diario del Otun Of. 1904","Barrio":"Centro","Comuna":"Centro","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"160","Nombre Completo":"Paula Andrea Urrego Arenas","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1088312425","Teléfono":"3043371286","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Ciudadela Villanova Bloque 16 Apartamento 303","Barrio":"Congolo - via Condina","Comuna":"Rio Otún","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"161","Nombre Completo":"María Marlene Jaramillo Restrepo","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42077706","Teléfono":"3207721028","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Manzana J casa 4 cardal","Barrio":"Cuba","Comuna":"San Joaquín","Horario asistencia del culto":"7:00 am","Observación":"No está haciendo el 1 x 10 porque tiene a la madre enferma","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"162","Nombre Completo":"Oscar Alzate Gómez","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"10015875","Teléfono":"3117181969","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Carro 4 N 28-97 Almendros","Barrio":"1 de mayo","Comuna":"Centro","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"163","Nombre Completo":"Yefri Ayala","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1088239809","Teléfono":"3147194075","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 23 3 25","Barrio":"San Jorge","Comuna":"Río Otún","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"164","Nombre Completo":"Ingrid Johana Cataño Benjumea","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1088277614","Teléfono":"3045436996","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Manzana 5 casa 9","Barrio":"Hernando Vélez","Comuna":"Oriente","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"165","Nombre Completo":"Miguel Sandoval Marulanda","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1053783633","Teléfono":"3113488372","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 17 # 8 03","Barrio":"Los cerezos","Comuna":"Dosquebradas","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"166","Nombre Completo":"Laila Lucia Velasquez","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42065837","Teléfono":"3103994210","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"MANZANA 19C CASA 8","Barrio":"CIUDADELA CONFAMILIAR CUBA","Comuna":"SAN JOAQUÍN","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"167","Nombre Completo":"Carlos Alberto Arcila Carvajal","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"10103581","Teléfono":"3123336456","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"MANZANA 19C CASA 8","Barrio":"CIUDADELA CONFAMILIAR CUBA","Comuna":"SAN JOAQUÍN","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"168","Nombre Completo":"Amparo Ríos Bedoya","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"30282316","Teléfono":"3146702807","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Mz 23 casa 2 El Remanso","Barrio":"El Remanso","Comuna":"Villa Santana","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"169","Nombre Completo":"Jorge Mario Londoño","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1116252328","Teléfono":"3188096218","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Bosques de Santa helena 1 casa 12","Barrio":"Bosques de Santa helena","Comuna":"El jardin","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"170","Nombre Completo":"Diana Milena Medina","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"29916080","Teléfono":"3011628631","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Manzana 3 casa 10 barrio galán","Barrio":"Barrio galán","Comuna":"Rio Otun","Horario asistencia del culto":"7:00 am","Observación":"No","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"171","Nombre Completo":"Ema Martínez","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"24389290","Teléfono":"3017374275","Inscrito en infoMIRA":"No","InfoMIRA activo":"","Dirección":"Mz 5 casa 36 a","Barrio":"Tokio","Comuna":"Villasantana","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"172","Nombre Completo":"Jorge Enrique Medina Gómez","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1107042074","Teléfono":"3215883686","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Cra 1 con 37 mz 3 casa 10","Barrio":"Barrio galán","Comuna":"Rio Otun","Horario asistencia del culto":"7:00 am","Observación":"No","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"173","Nombre Completo":"Mercedes Rosa Carvajal","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"41927791","Teléfono":"3225996463","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 18 nro 10 50","Barrio":"Centro","Comuna":"Centro","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"174","Nombre Completo":"Alba Benítez","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"41907354","Teléfono":"3127394718","Inscrito en infoMIRA":"No","InfoMIRA activo":"","Dirección":"Cra9 con 29-8-70","Barrio":"Centro","Comuna":"Centro","Horario asistencia del culto":"7:00 am","Observación":"No","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"175","Nombre Completo":"Fabián De Jesús Rios","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"10085310","Teléfono":"3113276883","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 10 no 18 -52","Barrio":"Pinares","Comuna":"Universidad","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"176","Nombre Completo":"Alba Lucia Bedoya","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42066706","Teléfono":"3145538195","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Campestre b cra 2 a 16-58","Barrio":"Dosquebradas","Comuna":"Rio Otun","Horario asistencia del culto":"7:00 am","Observación":"Siempre se congrega en pereira centro a las 7:00 Am","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"177","Nombre Completo":"Victoria Patricia Berrío Londoño","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42075101","Teléfono":"3158115750","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Cr 37 no 36-25","Barrio":"Villa verde","Comuna":"Poblado","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"178","Nombre Completo":"Sara Inés López Valencia","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42088611","Teléfono":"3165833600","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 17 bloque 2 apto 202 conjunto los cerezos","Barrio":"Dosquebradas","Comuna":"Rio Otun","Horario asistencia del culto":"7:00 am","Observación":"Siempre se congrega en pereira centro a las 7:00 am","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"179","Nombre Completo":"María Inés Ramirez Izquierdo","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42057539","Teléfono":"3146358188","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Mz 40 casa 13 el remanso","Barrio":"El remanso","Comuna":"Centro","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"180","Nombre Completo":"Mery Santa","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"34056020","Teléfono":"3127673296","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Mz 2 Cs 41","Barrio":"La Graciela","Comuna":"Dosquebradas","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"181","Nombre Completo":"Hugo Fernando Botero","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"10139370","Teléfono":"3108101128","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Conjunto cerezos bloque 2 apto 202","Barrio":"Dosquebradas","Comuna":"Rio Otun","Horario asistencia del culto":"7:00 am","Observación":"Se congrega siempre en pereira centro a las 7:00 am","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"182","Nombre Completo":"Gloria Marina Chica","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"20828162","Teléfono":"3112902334","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Cra 4 bis nro 27b 46","Barrio":"San Jorge","Comuna":"Rio atun","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"183","Nombre Completo":"Julieta Urrego","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"24602706","Teléfono":"3112472440","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 30 nro 3 24","Barrio":"Primero de mayo","Comuna":"Rio otun","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"184","Nombre Completo":"José Hernando Osorio","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"10110071","Teléfono":"3154588817","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Cr 17 bis no 19b38","Barrio":"Belalcazar","Comuna":"Boston","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"185","Nombre Completo":"Josser Rangel Delgado","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1093775054","Teléfono":"3204856583","Inscrito en infoMIRA":"No","InfoMIRA activo":"","Dirección":"Cra 14 29 -38","Barrio":"San Nicolas","Comuna":"San Nicolas","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"186","Nombre Completo":"María Nelly Lopez","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"24926715","Teléfono":"3116827247","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Mz 31 casa 6","Barrio":"Samaria 2","Comuna":"Samaria","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"187","Nombre Completo":"Alba Melida Londoño","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42060984","Teléfono":"3148120840","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Cra 5 bis no 36b-74","Barrio":"Cañarte","Comuna":"Centro","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"188","Nombre Completo":"Blanca Rivera","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"24939423","Teléfono":"3229196896","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"B mejia Robledo","Barrio":"Centro","Comuna":"Centro","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"189","Nombre Completo":"Luz Amparo Aguirre","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42054192","Teléfono":"3148079080","Inscrito en infoMIRA":"No","InfoMIRA activo":"","Dirección":"Cra 2 45 1-23","Barrio":"El triunfo","Comuna":"Rio Otun","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"190","Nombre Completo":"Carlos Alberto Londoño Trejos","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"10126045","Teléfono":"3133932551","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Carrera 2 45 123","Barrio":"El Trunfo","Comuna":"Rio Otún","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"191","Nombre Completo":"Gloria Vélez","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42076908","Teléfono":"3146060419","Inscrito en infoMIRA":"Si","InfoMIRA activo":"","Dirección":"Cta 39 a 29_66","Barrio":"Rocio alto","Comuna":"Rocio","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"192","Nombre Completo":"Freddy Vinazco Bañol","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"10141697","Teléfono":"3145091074","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Carrera 25 2 bis 24-22","Barrio":"Jan jorge","Comuna":"Centro","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"193","Nombre Completo":"Nilsa Ortiz Loaiza","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"24511775","Teléfono":"3116361421","Inscrito en infoMIRA":"No","InfoMIRA activo":"","Dirección":"Carrera 7 # 36 - 16","Barrio":"Primero febrero","Comuna":"Centro","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"194","Nombre Completo":"Leticia Valencia","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"24547671","Teléfono":"3136965640","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Cra 1b N. 27b-31","Barrio":"San Juan","Comuna":"Rio Otun","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"195","Nombre Completo":"Oliva Merchan","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42063618","Teléfono":"3212593231","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Combia","Barrio":"Combia","Comuna":"Combia","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"196","Nombre Completo":"Consuelo Giraldo Valencia","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42065148","Teléfono":"3145977330","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"calle 12 no 12 e 71","Barrio":"El Chico","Comuna":"Oriente","Horario asistencia del culto":"7:00 am","Observación":"Entrego el 1 x 10","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"197","Nombre Completo":"Albeiro Patiño","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"18506101","Teléfono":"3146679329","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Cra 1b N. 27b-31","Barrio":"San Juan","Comuna":"Rio Otun","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"198","Nombre Completo":"Ana Teresa Rojas Rios","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"34041740","Teléfono":"3153558079","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 26 # 9-10 segundo piso","Barrio":"Centro","Comuna":"Centro","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"199","Nombre Completo":"Yurley Garcia","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1088270598","Teléfono":"3214626516","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 24 # 1-46","Barrio":"San juan","Comuna":"Centro","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"200","Nombre Completo":"Jimena Muñoz","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42120640","Teléfono":"3122871275","Inscrito en infoMIRA":"No","InfoMIRA activo":"","Dirección":"Calle 37 # 13-168","Barrio":"Centro","Comuna":"Jardín","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"201","Nombre Completo":"Jise Fabio Restrepo","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"10075997","Teléfono":"3146777828","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Cll 15n.670 portal d ela macarena","Barrio":"Dosquebradas","Comuna":"Dosquebradas","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"202","Nombre Completo":"Eneida Hurtado Martinez","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"29115340","Teléfono":"3118200566","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 23 # 3 -25","Barrio":"San Jorge","Comuna":"Centro","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"203","Nombre Completo":"Faride Restrepo Pulgarin","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"34056877","Teléfono":"3117645655","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 15-6-70","Barrio":"La Macarena portal","Comuna":"Rio Otun","Horario asistencia del culto":"7:00 am","Observación":"La Hna siempre se congrega en pereira centro 7:00 am","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"204","Nombre Completo":"Catolina Tabares","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"67025908","Teléfono":"3123500694","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Cll 21n4-49 piso 3","Barrio":"Centro","Comuna":"Centro","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"205","Nombre Completo":"Lina Marcela Londoño Garcia","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42160306","Teléfono":"42160306","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 33 13b 32","Barrio":"08/30/2025","Comuna":"Centro","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"206","Nombre Completo":"Melina Gonzalez Cordiba","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42116705","Teléfono":"3123510471","Inscrito en infoMIRA":"Si","InfoMIRA activo":"","Dirección":"Cra 26 65-33","Barrio":"Brisas del consota","Comuna":"Cuba","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"207","Nombre Completo":"Maira Alejandra Bedoya Cardona","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1193216036","Teléfono":"3116017776","Inscrito en infoMIRA":"Si","InfoMIRA activo":"","Dirección":"Cra 8 7-44","Barrio":"Vilavicencio","Comuna":"Villavicencio","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"208","Nombre Completo":"María Lucy Rodríguez V","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"34057371","Teléfono":"3217815677","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"CRA 2da bis # 33-09","Barrio":"La esperanza","Comuna":"Centro","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"209","Nombre Completo":"María Isabel Naranjo","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"43021406","Teléfono":"3216360867","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Carrera 6#28-52","Barrio":"Centro","Comuna":"Centro","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"210","Nombre Completo":"Nelida Toro","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"24510836","Teléfono":"3155223043","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Carrera 15#10-02","Barrio":"Los alpes","Comuna":"Los alpes","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"211","Nombre Completo":"Gonzalo Betancourt","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"10190323","Teléfono":"3155223043","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Carrera 15#10-02","Barrio":"Los Alpes","Comuna":"Los alpes","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"212","Nombre Completo":"Fernando Valencia","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"10119660","Teléfono":"3012122627","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Mz 21 casa 20","Barrio":"Cuba","Comuna":"2500 lotes","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"213","Nombre Completo":"Rubiela Zapata","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42092521","Teléfono":"3012122627","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Mz21 casa 20","Barrio":"Cuba","Comuna":"2500 lotes","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"214","Nombre Completo":"Luz Fabiola Ladino","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"34050013","Teléfono":"3215639157","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 31#3-57","Barrio":"San camilo","Comuna":"Centro","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"215","Nombre Completo":"Sandra Delgado","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"60422287","Teléfono":"3204856583","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Carrera 14#29-38","Barrio":"San Nicolás","Comuna":"San Nicolás","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"216","Nombre Completo":"Jaime Castaño","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"4336947","Teléfono":"3103757450","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Carrera 7#35-69","Barrio":"Edificio paladin","Comuna":"Centro","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"217","Nombre Completo":"Pedro Rangel Bonilla","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"13498196","Teléfono":"3014006196","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Carrera 14#29-38","Barrio":"San Nicolás","Comuna":"San Nicolás","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"218","Nombre Completo":"Maria Guadalupe Franco Hernández","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"24327938","Teléfono":"3015310094","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"CRA 6 bis 37 b37","Barrio":"Primero de febrero","Comuna":"Centro","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"219","Nombre Completo":"Laura Jimena Mosquera Franco","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1053803062","Teléfono":"3234043807","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"CRA 6 bis 37 b37","Barrio":"Primero de febrero","Comuna":"Centro","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"220","Nombre Completo":"Maria De Las Mercedes Velásquez Ramírez","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42008320","Teléfono":"3002857631","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 31 número 1 b 23","Barrio":"Progreso Pereira","Comuna":"Río Otún","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"221","Nombre Completo":"Liliana Patricia Perez Parra","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"30308412","Teléfono":"3124890595","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Carrera 4 número 19-39","Barrio":"Centro","Comuna":"3","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"222","Nombre Completo":"John Hadez Manrique","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"10289440","Teléfono":"3112612064","Inscrito en infoMIRA":"Si","InfoMIRA activo":"No","Dirección":"Carrera 4 número 19-39","Barrio":"Centro","Comuna":"3","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"223","Nombre Completo":"Elvia Damarys Flórez Aguirre","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"34.055.450","Teléfono":"3122963400","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Cra 6 # 24-34 edi Guayabal apto 303","Barrio":"Centro","Comuna":"Centro","Horario asistencia del culto":"7:00 am","Observación":"No tengo observaciones","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"224","Nombre Completo":"Laura Buitrago Mejia","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"24602852","Teléfono":"3104245132","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Cra 7 bis 34b 48","Barrio":"1o de Febrero","Comuna":"Centro","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"225","Nombre Completo":"Luz Edilia Bedoya Piedrahita","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"25244621","Teléfono":"3113272417","Inscrito en infoMIRA":"Si","InfoMIRA activo":"No","Dirección":"Calle 11 e 12 - 86","Barrio":"El Chico","Comuna":"Oriente","Horario asistencia del culto":"7:00 am","Observación":"Pendiente de entregar el 1 x 10","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"226","Nombre Completo":"Luz Mary Noreña Marin","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42001701","Teléfono":"3165610546","Inscrito en infoMIRA":"No","InfoMIRA activo":"","Dirección":"Mz 6 casa 15","Barrio":"Monserrate","Comuna":"Villasantana","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"227","Nombre Completo":"Nelly Pareja De Toro","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"33785029","Teléfono":"3052011086","Inscrito en infoMIRA":"No","InfoMIRA activo":"","Dirección":"Calle 26 Número 5-28","Barrio":"Lago","Comuna":"Centro","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"228","Nombre Completo":"Maria Angelica Guzman","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"24952755","Teléfono":"3116594970","Inscrito en infoMIRA":"Si","InfoMIRA activo":"No","Dirección":"Calle 23 #1-21","Barrio":"San Jorge","Comuna":"Centro","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"229","Nombre Completo":"Eucaris De Jesús Ramírez","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"25035182","Teléfono":"3136907704","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Conjunto residencial henares cuba","Barrio":"Cuba","Comuna":"San Joaquín","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"230","Nombre Completo":"Damaris Toro Pareja","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"31415606","Teléfono":"3052011086","Inscrito en infoMIRA":"No","InfoMIRA activo":"","Dirección":"Calle 26 # 5-28","Barrio":"Lago","Comuna":"Centro","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"231","Nombre Completo":"Pedro Luis Florez  Ramirez","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"10055711","Teléfono":"3234152149","Inscrito en infoMIRA":"Si","InfoMIRA activo":"No","Dirección":"Calle 23 #1-21","Barrio":"San Jorge","Comuna":"Centro","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"232","Nombre Completo":"Luz Dary Toro Pareja","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"31415780","Teléfono":"3052011086","Inscrito en infoMIRA":"No","InfoMIRA activo":"","Dirección":"Calle 26 # 5-28","Barrio":"Lago","Comuna":"Centro","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"233","Nombre Completo":"Edgar Arango Rodriguez","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"10125183","Teléfono":"3164210340","Inscrito en infoMIRA":"Si","InfoMIRA activo":"No","Dirección":"M 19 \" 3","Barrio":"Parque Industrial","Comuna":"","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"234","Nombre Completo":"María Elena Díaz Lopez","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42057986","Teléfono":"32025348176","Inscrito en infoMIRA":"No","InfoMIRA activo":"","Dirección":"Manzana 31 Casa 17","Barrio":"Remanso","Comuna":"Remanso","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"235","Nombre Completo":"Ayde Alzate","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"24410814","Teléfono":"3113735779","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 58 #10-32","Barrio":"Jose Ilario Lopez","Comuna":"","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"236","Nombre Completo":"Silvio Antonio Agudelo Ramírez","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"2480257","Teléfono":"3106453409","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"1 bis 27 B25","Barrio":"Centro","Comuna":"Centro","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"237","Nombre Completo":"Milena Del Socorro Sánchez","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"29136496","Teléfono":"3136305856","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Manzana 14 casas 1 piso 2","Barrio":"Villa santana","Comuna":"Villa santana","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"238","Nombre Completo":"Claudia Inés Tapia","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42080063","Teléfono":"3227273226","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Cra 9 bis #32-73","Barrio":"Centro","Comuna":"Centro","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"239","Nombre Completo":"Diana Brines","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42147280","Teléfono":"3206823779","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Cra 8 bis #6b44","Barrio":"Kennedy","Comuna":"Centro","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"240","Nombre Completo":"Robert Celis Hernández","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"18508063","Teléfono":"3142947619","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"MZ O Casa 57","Barrio":"La Independencia","Comuna":"Dosquebradas","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"241","Nombre Completo":"Carlos Andrés Salinas Gómez","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"10031702","Teléfono":"3103934700","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 46 #3-18","Barrio":"El triunfo","Comuna":"Rio Otun","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"242","Nombre Completo":"Elizabeth Londoño Valdés","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"34042761","Teléfono":"3234482974","Inscrito en infoMIRA":"Si","InfoMIRA activo":"No","Dirección":"Cra 5bis no 38-25","Barrio":"Cañarte","Comuna":"Centro","Horario asistencia del culto":"5:00 pm","Observación":"Está pendiente de 1x 20","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"243","Nombre Completo":"Luz Patricia Nieto","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42086514","Teléfono":"3214150718","Inscrito en infoMIRA":"Si","InfoMIRA activo":"No","Dirección":"Calle 23 #2-19","Barrio":"San Jorge","Comuna":"Rio otun","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"244","Nombre Completo":"Herman Manyoma","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"6558868","Teléfono":"3215714308","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 2-19","Barrio":"San Jorge","Comuna":"Centro","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"245","Nombre Completo":"Fredy Reinaldo Soto Montoya","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"3132633","Teléfono":"3103477323","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 35 #4 b07","Barrio":"Cañarte","Comuna":"Río Ot","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"246","Nombre Completo":"Maria Cruz Elena Valencia Ramírez","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"24389801","Teléfono":"3107033509","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Mirador de la Estancia","Barrio":"Mirador de la Estancia  Dosquebradas","Comuna":"Comuna 2","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"247","Nombre Completo":"Fabian Arbeláez","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"4519799","Teléfono":"3127115651","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Mz 22 casa 7piso 3","Barrio":"Parque industrial","Comuna":"Del cafe","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"248","Nombre Completo":"Liliana Chiquito","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"33915244","Teléfono":"3114911758","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"CRA 2 bis #18-18","Barrio":"Santa Teresita Pereira","Comuna":"Rio Otun","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"249","Nombre Completo":"Natalia López Reina","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1225090754","Teléfono":"3234644665","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Av Americas No 50-03","Barrio":"Av sur","Comuna":"El jardín","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"250","Nombre Completo":"Beatriz Eugenia Lopez Suarez","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42119849","Teléfono":"3003519565","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Cl 5 n 15 78 barrio otun","Barrio":"Otun","Comuna":"Río otun san judas","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"251","Nombre Completo":"Andrea Milena Upegui Agudelo","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42145920","Teléfono":"3226910737","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Cra 11#72 46","Barrio":"La libertad","Comuna":"Ferrocarril","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"252","Nombre Completo":"Maria Del Socorro Lopez","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42103920","Teléfono":"3213044512","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Manzana 33 casa 3","Barrio":"Galan","Comuna":"Río Otun","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"253","Nombre Completo":"Luz Dary Escalante Castaño","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"25169276","Teléfono":"3122414379","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Mz 18 casa 3","Barrio":"Jardín 1a etapa","Comuna":"El Jardín","Horario asistencia del culto":"5:00 pm","Observación":"Está pendiente por entregar el 1 x 10","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"254","Nombre Completo":"María Elena Muñoz","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"25364945","Teléfono":"3215391695","Inscrito en infoMIRA":"No","InfoMIRA activo":"","Dirección":"Cra 1 bis #23-22","Barrio":"San Jorge","Comuna":"Río otun","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"255","Nombre Completo":"Daniel Castrillón","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1088826411","Teléfono":"3185228126","Inscrito en infoMIRA":"Si","InfoMIRA activo":"No","Dirección":"Cra 2 #23","Barrio":"San Jorge","Comuna":"Rio otun","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"256","Nombre Completo":"Nicole Fernada Clavijo Chiquito","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1029220319","Teléfono":"3123107459","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"CRA 2 bis #18-18","Barrio":"Santa Teresita Pereira","Comuna":"Rio Otun","Horario asistencia del culto":"7:00 pm","Observación":"Lleva al hermano de 15 años David Clavijo","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"257","Nombre Completo":"Balmer Arabella Garzón Díaz","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"52285950","Teléfono":"3146969027","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 46 #3-18","Barrio":"Triunfo","Comuna":"Del río","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"258","Nombre Completo":"Juan Guillermo Virgen","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"10007390","Teléfono":"3167594156","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"MZ C casa 13","Barrio":"San gregorio","Comuna":"Pendiente","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"259","Nombre Completo":"Luz Elizabeth Arenas","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"3336924","Teléfono":"3164468234","Inscrito en infoMIRA":"Si","InfoMIRA activo":"No","Dirección":"Cra 1  # 27 - 19","Barrio":"San Juan de Dios","Comuna":"Río Otun","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"260","Nombre Completo":"Edermira Mosquera Palacio","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42103315","Teléfono":"3218716872","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 23 # 1 b 04","Barrio":"San Jorge","Comuna":"","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"261","Nombre Completo":"Johanna Ramirez González","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1109491551","Teléfono":"3007886922","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 26 # 1 -46","Barrio":"Guadalupe","Comuna":"Rio otun","Horario asistencia del culto":"7:00 pm","Observación":"Asiste en compañía de sus dos hijas menores de edad.","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"262","Nombre Completo":"Omar Calero","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"4372293","Teléfono":"3042480035","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"CLL 13b #27-99","Barrio":"Alamos","Comuna":"Universidad","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"263","Nombre Completo":"Juan Gabriel Chiquito","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"10008238","Teléfono":"3216698817","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"CRA 1a 27 19","Barrio":"San Juan de Dios","Comuna":"Río Otun","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"264","Nombre Completo":"Luisa Fernanda Peláez","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1010117696","Teléfono":"3165379466","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"CRA 14 #22b-23","Barrio":"Centenario","Comuna":"Centro","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"265","Nombre Completo":"Claudia Lopez Ospina","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"25161872","Teléfono":"3206736879","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Cr 4 n 22 44 apto 606","Barrio":"Centro","Comuna":"Centro","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"266","Nombre Completo":"Luz Maria Osorio Arias","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42056730","Teléfono":"3183866657","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Manzana 14 casa 21","Barrio":"Villa del Carmen","Comuna":"Oso","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"267","Nombre Completo":"Paola Andrea Zuluaga Herrera","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42151752","Teléfono":"3108352731","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Kr 9 bis # 33 - 38","Barrio":"1ro de febrero","Comuna":"Centro","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"268","Nombre Completo":"Valeria López Velásquez","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1085717493","Teléfono":"3145877733","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Trans 10 #9-220","Barrio":"La macarena","Comuna":"Centro","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"269","Nombre Completo":"Luz Marina Velásquez","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42096155","Teléfono":"3234308094","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Trans 10 #9-220","Barrio":"La macarena","Comuna":"Centro","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"270","Nombre Completo":"María Consuelo Villada","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"34018238","Teléfono":"3022996969","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Cra 3ra # 21 - B12","Barrio":"San Jorge","Comuna":"Río Otún","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"271","Nombre Completo":"Ana Beiba Morales","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"420838786","Teléfono":"3233245007","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Parque industrial manzana 5 sector E casa 5","Barrio":"Parque industrial","Comuna":"Parque industrial","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"272","Nombre Completo":"Julio Henríquez Ortiz Gil","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"10121921","Teléfono":"3136039313","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle24 2-33","Barrio":"San Jorge","Comuna":"Río otun","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"273","Nombre Completo":"María Elena Correa Vallejo","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"30272347","Teléfono":"3176193306","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Carrera 7 Bis 38-45","Barrio":"Centro","Comuna":"Centro","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"274","Nombre Completo":"Adriana Betancorth","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"51822595","Teléfono":"3172224063","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Cra 9 #33-55","Barrio":"Primero de febrero","Comuna":"Centro","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"275","Nombre Completo":"Rosa Gladys Quintero","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42058215","Teléfono":"3022467057","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 42 Bis 5-25 piso 2","Barrio":"Constructores","Comuna":"Río otun","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"276","Nombre Completo":"Alexandra Rocío Hernandez","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42073063","Teléfono":"3206895386","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Entrada 8 condominio Cafelia reservado casa 28","Barrio":"Cafelia","Comuna":"Cerritos","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"277","Nombre Completo":"Ana Maria Estrada Ospina","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1088243987","Teléfono":"3206797008","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"MANZANA 35 CASA 5","Barrio":"Samaria 2","Comuna":"Poblado","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"278","Nombre Completo":"Omar Cañaveral","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"71615826","Teléfono":"3174420422","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 29 6-34","Barrio":"1 de febrero","Comuna":"Centro","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"279","Nombre Completo":"Sofía Arango","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"24935606","Teléfono":"3","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Bananera florida","Barrio":"Florida","Comuna":"Florida","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"280","Nombre Completo":"Sandra Milena López Cárdenas","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42125704","Teléfono":"323 2203274","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Río Otún","Barrio":"Río Otún","Comuna":"Río Otún","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"281","Nombre Completo":"María Disnelly Cárdenas  Grajales","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"34041616","Teléfono":"300 4880657","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Río Otún","Barrio":"Río Otún","Comuna":"Río Otún","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"282","Nombre Completo":"Flavio Quiroga","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"10129060","Teléfono":"3104739411","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Carrera 11 30# 16","Barrio":"Victoria","Comuna":"Centro","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"283","Nombre Completo":"Luz Mary Cruz","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"35492048","Teléfono":"3175001078","Inscrito en infoMIRA":"Si","InfoMIRA activo":"","Dirección":"Mz D cs 45","Barrio":"Cachipay","Comuna":"Poblado","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"284","Nombre Completo":"Maria Del Carmen Cardona","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"24948788","Teléfono":"3145015603","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Mz 29 cs 6","Barrio":"Barrio chico","Comuna":"Oriente","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"285","Nombre Completo":"Marlene Londoño","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"34051448","Teléfono":"3206699212","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 19 - 6-31","Barrio":"Centro","Comuna":"Centro","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"286","Nombre Completo":"Nancy Giraldo","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42074526","Teléfono":"3104474309","Inscrito en infoMIRA":"No","InfoMIRA activo":"","Dirección":"Finca la florida","Barrio":"La florida","Comuna":"Corregimiento la florida","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"287","Nombre Completo":"Sandra Milena García Valencia","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42114823","Teléfono":"3137359554","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Molivento de las villas","Barrio":"Dosquebradas","Comuna":"Centro","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"288","Nombre Completo":"Blanca Nelly Quintero","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"38893352","Teléfono":"3142070513","Inscrito en infoMIRA":"Si","InfoMIRA activo":"","Dirección":"Ah rio 24 - 02","Barrio":"San Jorge","Comuna":"rio Otun","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"289","Nombre Completo":"Johana Alejandra Segura","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"65779762","Teléfono":"3104832362","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 10 n 28-158","Barrio":"Jardin botanico","Comuna":"Universidad","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"290","Nombre Completo":"Nanci Castrillón","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"34054630","Teléfono":"3233753121","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Cra 5bis No 41-15","Barrio":"Getsemani","Comuna":"Rio Otún","Horario asistencia del culto":"7:00 am","Observación":"Aún no ha entregado 1 x 10","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"291","Nombre Completo":"Rosa Nelly Alcalde Giraldo","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"24952218","Teléfono":"3113791908","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Cr 15 17-36 olaya herrera","Barrio":"Olaya Herrera","Comuna":"Centro","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"292","Nombre Completo":"Juan Aguirre","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1089379871","Teléfono":"3122166933","Inscrito en infoMIRA":"No","InfoMIRA activo":"","Dirección":"Calle 74 A # 39-32","Barrio":"Cuba","Comuna":"Perla del Otún","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"293","Nombre Completo":"María Fernanda Velásquez Castro","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1088830743 T.I","Teléfono":"3053140856","Inscrito en infoMIRA":"No","InfoMIRA activo":"","Dirección":"Mz F Cs 25","Barrio":"La Unidad","Comuna":"Centro","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"294","Nombre Completo":"Sharon Daniela Guerrero Garzon","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1004518648","Teléfono":"3163606900","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Car 9 bis 2 e 11","Barrio":"Alfonso Lopez","Comuna":"Oriente","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"295","Nombre Completo":"Daniel fernando rondon ruiz","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1058526032","Teléfono":"3009757049","Inscrito en infoMIRA":"Si","InfoMIRA activo":"","Dirección":"CR 38 A# 78-75 torre g1 apto 502 san Joaquín","Barrio":"Ciudadela Salamanca","Comuna":"San Joaquín","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"296","Nombre Completo":"Jennifer López Miranda","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1088356970","Teléfono":"3208343951","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Manzana 40 casa 16","Barrio":"Samaria 2","Comuna":"Poblado","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"297","Nombre Completo":"Yuri Carolina Gallego Grisales","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42156214","Teléfono":"3233540178","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 24 Número 2 - 26","Barrio":"San Jorge","Comuna":"Río Otún","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"298","Nombre Completo":"KAORY VANESA ARENAS BEDOYA","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1088353652","Teléfono":"3217929885","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"MZ 36 CASA 34 POBLADO 2","Barrio":"POBLADO 2","Comuna":"POBLADO","Horario asistencia del culto":"7:00 pm","Observación":"GRACIAS.","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"299","Nombre Completo":"Camila Andrea Torreglosa Restrepo","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1004698984","Teléfono":"3156093436","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Villas de la pradera bloque 3 apto 202","Barrio":"Laguitos","Comuna":"5","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"300","Nombre Completo":"Juliana Restrepo Ceballos","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42154269","Teléfono":"3152968893","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Villas de la pradera bloque 3 apto 202","Barrio":"Laguitos","Comuna":"5","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"301","Nombre Completo":"Valentina Ríos Barco","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1054859313","Teléfono":"3118031203","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"CRA 25 #5-15","Barrio":"El Japón","Comuna":"2","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"302","Nombre Completo":"Santiago Giraldo Gallego","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1088829960","Teléfono":"3135698707","Inscrito en infoMIRA":"No","InfoMIRA activo":"","Dirección":"Calle 24 Número 2 - 26","Barrio":"San Jorge","Comuna":"Río Otún","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"303","Nombre Completo":"Melany Vanegas Mosquera","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1054868288","Teléfono":"3114019719","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"La habana Mzn J casa 6 cuba","Barrio":"La habana cuba","Comuna":"Oso","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"304","Nombre Completo":"Irene Carmona","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"31397189","Teléfono":"3128467191","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Carrera 6 número 12-07","Barrio":"Bavaria","Comuna":"Centro","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"305","Nombre Completo":"Honorato de Jesús Bernal Garaviño","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"19414578","Teléfono":"3218747548","Inscrito en infoMIRA":"Si","InfoMIRA activo":"No","Dirección":"Calle 21 # 3 - 47","Barrio":"Centro","Comuna":"Centro","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"306","Nombre Completo":"Laura Sofía torres Vallejo","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1089097938","Teléfono":"3103841289","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"M23 C323A","Barrio":"Leningrado 2","Comuna":"Comuna San Joaquín","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"307","Nombre Completo":"Carlos Arturo Salcedo Ocampo","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"7559638","Teléfono":"3122784554","Inscrito en infoMIRA":"No","InfoMIRA activo":"","Dirección":"Carrera 1 # 45 - 27","Barrio":"El Triunfo","Comuna":"Río Otún","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"308","Nombre Completo":"Daniela Bedoya Perea","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1090150710","Teléfono":"3112807676","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 17 #24-29","Barrio":"Calle 17 #24-29","Comuna":"Boston","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"309","Nombre Completo":"Yamile Castillo Andrade","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1088296940","Teléfono":"3015685126","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 25 bis 11b 64","Barrio":"La Victoria","Comuna":"Centro","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"310","Nombre Completo":"Andrés mauricio Mosquera Castañeda","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1026063303","Teléfono":"3116548425","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Manzana 20 casa 21","Barrio":"Samaria 2","Comuna":"Poblado","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"311","Nombre Completo":"Yulie Andrea Castañeda Vargas","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1033652007","Teléfono":"3116548425","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Manzana 20 casa 21","Barrio":"Samaria 2","Comuna":"Poblado","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"312","Nombre Completo":"Dairo Murillo Perez","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"6012194","Teléfono":"3177204458","Inscrito en infoMIRA":"Si","InfoMIRA activo":"No","Dirección":"M 22 C 19","Barrio":"Ramanso","Comuna":"Villa Santana","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"313","Nombre Completo":"María Medina Rodríguez","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"26527030","Teléfono":"3105210060","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Cra 5 N11-37","Barrio":"Parque la libertad","Comuna":"Centro","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"314","Nombre Completo":"María del Carmen Velasquez","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42077246","Teléfono":"3146221464","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 30 bis # 2 b 26","Barrio":"José Martí","Comuna":"Rio otun","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"315","Nombre Completo":"Claudia ines uribe bedoya","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"25080588","Teléfono":"3153907565","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Manzana 32 casa 12","Barrio":"Galan","Comuna":"Río otun","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"316","Nombre Completo":"Nataly Ríos muñoz","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42165568","Teléfono":"3215251717","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Cll 29 #11 b 09","Barrio":"Centro","Comuna":"Centro","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"317","Nombre Completo":"Alcira Pinto","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"34059152","Teléfono":"3218386688","Inscrito en infoMIRA":"Si","InfoMIRA activo":"No","Dirección":"Quintas de Sevilla 1 casa 5","Barrio":"Conjunto quintas desevilla","Comuna":"","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"318","Nombre Completo":"Olga María Reyes","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"41537043","Teléfono":"3152052977","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 22 #2 05","Barrio":"San Jorge","Comuna":"Del rio","Horario asistencia del culto":"5:00 pm","Observación":".","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"319","Nombre Completo":"Jhon Jairo Pinzón López","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"10122450","Teléfono":"3216516918","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Manzana 18 casa 3","Barrio":"Remanso","Comuna":"Villasantana","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"320","Nombre Completo":"Joan Steven Arcilla Arboleda","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1088037637","Teléfono":"313778685","Inscrito en infoMIRA":"No","InfoMIRA activo":"","Dirección":"Cra 7 bis 34b 48","Barrio":"1 de Febrero","Comuna":"Centro","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"321","Nombre Completo":"Valentina Amariles Buitrago","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1088283797","Teléfono":"3105228763","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Cra 7 bis 34b 48","Barrio":"02/01/2025","Comuna":"Centro","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"322","Nombre Completo":"ADRIANA ARENAS","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"24695981","Teléfono":"3104589643","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Mz B Cs 19","Barrio":"Villa clara","Comuna":"Dosquebradas","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"323","Nombre Completo":"Martha Cecilia Silva Tabares","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"31404540","Teléfono":"3214765499","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Manz 32 casa 14","Barrio":"Galan","Comuna":"Rio Otún","Horario asistencia del culto":"7:00 am","Observación":"Está haciendo el 1 x 10","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"324","Nombre Completo":"Jose Jairo Orozco Henao","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"10104927","Teléfono":"3226596913","Inscrito en infoMIRA":"Si","InfoMIRA activo":"No","Dirección":"Los Lagos","Barrio":"Los Lagos","Comuna":"","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"325","Nombre Completo":"Jhon jairo quintero rodriguez","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"89002890","Teléfono":"3216250618","Inscrito en infoMIRA":"Si","InfoMIRA activo":"No","Dirección":"Cr 8 n 6e 44","Barrio":"Kenedy","Comuna":"Kenedy","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"326","Nombre Completo":"María Sonia Morales","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"30382651","Teléfono":"3173751880","Inscrito en infoMIRA":"No","InfoMIRA activo":"","Dirección":"Calee 22 b #1b - 18","Barrio":"San Jorge","Comuna":"Rio Otún","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"327","Nombre Completo":"Tiffany Bedoya Ospina","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1088013597","Teléfono":"3225602324","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Manzana 33 casa 15 urbanización monte bonito","Barrio":"Monte bonito","Comuna":"","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"328","Nombre Completo":"Alejandro Jaramillo","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"79463600","Teléfono":"3218500385","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Av río # 40-07","Barrio":"Los constructores","Comuna":"Río Otún","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"329","Nombre Completo":"Juan Sebastian Morales Quiceno","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1088017762","Teléfono":"3215344446","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Manzana 33 casa 15","Barrio":"Monte bonito","Comuna":"","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"330","Nombre Completo":"Maria indiana giraldo","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"24659114","Teléfono":"3135241755","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Barrio pinares cr 17 n 10 37","Barrio":"Pinares","Comuna":"Universidad","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"331","Nombre Completo":"Juan Gañan Betancourt","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1088316462","Teléfono":"3215843609","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Mz 11 casa 14","Barrio":"Las brillas","Comuna":"Villasantana","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"332","Nombre Completo":"Ydaly Ortiz Cardona","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"24573653","Teléfono":"3147444399","Inscrito en infoMIRA":"Si","InfoMIRA activo":"No","Dirección":"Carrera 2 calle 22 bis 2-21","Barrio":"San Jorge","Comuna":"Río Otún","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"333","Nombre Completo":"Lina marcela giraldo","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1094910950","Teléfono":"3136670528","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Cr 17 n 10 37","Barrio":"Pinares","Comuna":"Universidad","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"334","Nombre Completo":"Valentina Hiral Carvajal","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1089599684","Teléfono":"3209571704","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Manzana 4 casa 4","Barrio":"Las Antillas","Comuna":"San Nicolás","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"335","Nombre Completo":"Julieta Carvajal Vargas","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"41915446","Teléfono":"3332533513","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Manzana 4 casa 4","Barrio":"Las Antillas","Comuna":"San Nicolás","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"336","Nombre Completo":"Amparo Gutiérrez","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"24838419","Teléfono":"3113832207","Inscrito en infoMIRA":"No","InfoMIRA activo":"","Dirección":"Calle 33 con 6","Barrio":"San Camilo","Comuna":"Centro","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"337","Nombre Completo":"Jose Edgar Medina Montes","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"10099166","Teléfono":"3218836937","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 34 # 4 b 05","Barrio":"Cañarte","Comuna":"Río Otún","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"338","Nombre Completo":"José Heber Rocha Ozuna","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1070619573","Teléfono":"3143286043","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Cra 16 # 28-52","Barrio":"San Nicolás","Comuna":"","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"339","Nombre Completo":"Luz Yaneth Jaramillo","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"24660945","Teléfono":"3058746430","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 34 # 4 b 05","Barrio":"Cañarte","Comuna":"Río Otún","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"340","Nombre Completo":"Paula Andrea Arias Díaz","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1005958744","Teléfono":"3202883529","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Cra 16 # 28-52","Barrio":"San Nicolás","Comuna":"","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"341","Nombre Completo":"Laura nicol sanchez ramirez","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1105677566","Teléfono":"3245687748","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Cl 26 n 1 46","Barrio":"Centro","Comuna":"Río otun","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"342","Nombre Completo":"Juan Sebastian sanchez","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1088303283","Teléfono":"3123320299","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Carrera 11 n 35 74","Barrio":"Centro","Comuna":"Centro","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"343","Nombre Completo":"Luz Elena Quintero","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42081278","Teléfono":"3147592169","Inscrito en infoMIRA":"No","InfoMIRA activo":"","Dirección":"31 con quinta","Barrio":"Centro","Comuna":"Centro","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"344","Nombre Completo":"Lorena mejia","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42029637","Teléfono":"3104247552","Inscrito en infoMIRA":"No","InfoMIRA activo":"","Dirección":"Cr 5 n 14 10","Barrio":"Centro","Comuna":"Centro","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"345","Nombre Completo":"Emanuel Lopez mejia","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"11140","Teléfono":"3104247552","Inscrito en infoMIRA":"No","InfoMIRA activo":"","Dirección":"Cr 5 n 14 10","Barrio":"Centro","Comuna":"Centro","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"346","Nombre Completo":"Claudia Patricia López Rios","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42106981","Teléfono":"3248291061","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Cra 21 A # 24-83","Barrio":"Conjunto residencial Venecia","Comuna":"Boston","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"347","Nombre Completo":"Zulay Enríquez Parra","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"24955308","Teléfono":"316 4095840","Inscrito en infoMIRA":"","InfoMIRA activo":"","Dirección":"Calle 2 BIS 33-06","Barrio":"La Esperanza","Comuna":"Río Otun","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"348","Nombre Completo":"Yolanda Patricia  Giraldo Osorno","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42093301","Teléfono":"3186296500","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Cr 21 - A # 2483","Barrio":"Venecia","Comuna":"Boston","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"349","Nombre Completo":"Diana Patricia Vargas Tineo","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1116783306","Teléfono":"3176048414","Inscrito en infoMIRA":"No","InfoMIRA activo":"","Dirección":"Cra 4 bis # 24 35","Barrio":"San Jorge","Comuna":"2","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"350","Nombre Completo":"John Fredy Arredondo Pulgarin","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"9870519","Teléfono":"3137457454","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Mza B Csa 19 Villa Clara","Barrio":"Villa Clara","Comuna":"OTUN","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"351","Nombre Completo":"LUZ MIRIAN MUÑOZ MARÍN","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42089964","Teléfono":"3148898623","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"La Macarena manzana 6 casa 34","Barrio":"Dosquebradas","Comuna":"La makarena","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"352","Nombre Completo":"Ximena Trejos García","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1004519988","Teléfono":"3003288519","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Carrera 29ANO29-66","Barrio":"Rocío alto","Comuna":"Poblado","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"353","Nombre Completo":"Mary Elena palomino","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42086523","Teléfono":"3113391164","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Cra 12 28-30","Barrio":"La victoria","Comuna":"Centro","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"354","Nombre Completo":"Harold hernandez","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1088336689","Teléfono":"3113198858","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"San judas","Barrio":"San judas","Comuna":"Dosquebradas","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"355","Nombre Completo":"Jhon Jairo Alzate","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"71701541","Teléfono":"3127803041","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Cra 7 con 34","Barrio":"Primero de febrero","Comuna":"Centro","Horario asistencia del culto":"5:00 pm","Observación":"1 x 10\nPendiente por entregar ","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"356","Nombre Completo":"Diana Elisa Osorio Quiceno","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1087998351","Teléfono":"3103924006","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Carrera 10 #22-65","Barrio":"Centro","Comuna":"Centro","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"357","Nombre Completo":"Anderson castrillon","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1086279507","Teléfono":"3203380108","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 6 # 42 casa 7","Barrio":"San Camilo","Comuna":"Rio OTUN","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"358","Nombre Completo":"Maria Begnolia Lopez","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"29731021","Teléfono":"3225306886","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Carrera 8# 25- 61","Barrio":"Centro","Comuna":"Centro","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"359","Nombre Completo":"Melida Fuentes Osorio","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"340053190","Teléfono":"3122145048","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Cra 6 No 15 - 61","Barrio":"Centro","Comuna":"Centro","Horario asistencia del culto":"7:00 am","Observación":"1 x 10\nPendiente por entregar ","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"360","Nombre Completo":"Maria Alejandra Martínez Murillo","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1112762696","Teléfono":"3245768075","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Carrera 5 # 28 47","Barrio":"Centro","Comuna":"","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"361","Nombre Completo":"Isabel González","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"25153567","Teléfono":"6063369817","Inscrito en infoMIRA":"","InfoMIRA activo":"No","Dirección":"Calle 29 # 5-37","Barrio":"Centro","Comuna":"Centro","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"362","Nombre Completo":"Juan de Dios victoria","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1386037","Teléfono":"6063369817","Inscrito en infoMIRA":"No","InfoMIRA activo":"","Dirección":"Calle 28 # 5 37","Barrio":"Centro","Comuna":"Centro","Horario asistencia del culto":"5:00 pm","Observación":"Son adultos mayores, prestarles atención","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"363","Nombre Completo":"David Herrera Soto","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"9868759","Teléfono":"3196993381","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Cra 6 #33-38","Barrio":"Primero de febrero","Comuna":"Centro","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"364","Nombre Completo":"Ancisar Rubiano","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"14396991","Teléfono":"3213349311","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Cra 12 18E 23","Barrio":"La florida","Comuna":"La florida","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"365","Nombre Completo":"Héctor Fabián becerra Soto","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"4540240","Teléfono":"3136160577","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Cra 49. # 67-50","Barrio":"Bella sardi","Comuna":"Consota","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"366","Nombre Completo":"Elías de Jesús renteria","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"10130157","Teléfono":"3002005032","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 32 c # 2 14","Barrio":"La esperanza","Comuna":"Rio OTUN","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"367","Nombre Completo":"Esmeralda Patricia Osorio","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42123798","Teléfono":"3106219298","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Manzana 102 casa 28","Barrio":"Guayabal Pereira","Comuna":"Villasantana","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"368","Nombre Completo":"Lina María Rivas","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42165654","Teléfono":"3003635280","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Mz 1 cs 8","Barrio":"Minuto de Dios","Comuna":"Comuna 1","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"369","Nombre Completo":"Deyfan Echeverry","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"25100159","Teléfono":"3117253347","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Av rio 35 44","Barrio":"Avenida del rio","Comuna":"Rio OTUN","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"370","Nombre Completo":"Jhon Jairo Sancho Murcia","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"15904551","Teléfono":"3202185071","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Manzana 6 casa 31","Barrio":"Altos de llano grande Parque ind","Comuna":"Del cafe","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"371","Nombre Completo":"Nancy Roa Calderón","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"36086427","Teléfono":"3233458261","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Mz 9 cs 28","Barrio":"Las vegas","Comuna":"Comuna","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"372","Nombre Completo":"Maria Doralba Virgen","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42084893","Teléfono":"3122109403","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Manzana 1 casa 9","Barrio":"Remanso","Comuna":"Villasantana","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"373","Nombre Completo":"Alejandra Valencia Merchan","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1088341334","Teléfono":"3138668406","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 35 con 2","Barrio":"La esperanza","Comuna":"Centro","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"374","Nombre Completo":"Gloria Milena Dávila Barrera","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42114415","Teléfono":"3113083689","Inscrito en infoMIRA":"No","InfoMIRA activo":"","Dirección":"Manzana f casa 21","Barrio":"Vallarta","Comuna":"Avenida del rio","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"375","Nombre Completo":"Jeferson David Guzmán Segovia","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1088327078","Teléfono":"3207138212","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 35 con 2","Barrio":"La esperanza","Comuna":"Centro","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"376","Nombre Completo":"Gloria Nelcy Usma","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42008323","Teléfono":"3117968021","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Manzana 2 casa 22","Barrio":"San Antonio","Comuna":".","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"377","Nombre Completo":"Gustavo de Jesús Rodriguez Tabares","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"10071130","Teléfono":"3018616803","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Centro","Barrio":"Centro","Comuna":"","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"378","Nombre Completo":"Amparo Rojas Galvis","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42054230","Teléfono":"3117154003","Inscrito en infoMIRA":"Si","InfoMIRA activo":"No","Dirección":"Centro","Barrio":"Centro","Comuna":"","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"379","Nombre Completo":"Maria Lucely Arias Castro","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"29463836","Teléfono":"3246228107","Inscrito en infoMIRA":"No","InfoMIRA activo":"","Dirección":"Centro","Barrio":"Centro","Comuna":"","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"380","Nombre Completo":"Ana Cenobia Jimenez Marulanda","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"25042419","Teléfono":"3103901910","Inscrito en infoMIRA":"Si","InfoMIRA activo":"No","Dirección":"Centro","Barrio":"Centro","Comuna":"","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"381","Nombre Completo":"Jhon Jaime Ramirez","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"10130438","Teléfono":"3142950162","Inscrito en infoMIRA":"No","InfoMIRA activo":"","Dirección":"Centro","Barrio":"Centro","Comuna":"","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"382","Nombre Completo":"Ana Gilma Pineda Diaz","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42051397","Teléfono":"3246301615","Inscrito en infoMIRA":"No","InfoMIRA activo":"","Dirección":"Centro","Barrio":"Centro","Comuna":"","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"383","Nombre Completo":"Andres Felipe Pineda Diaz","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1088331332","Teléfono":"3127380265","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Centro","Barrio":"Centro","Comuna":"","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"384","Nombre Completo":"Erika Yuliana Arango Arango","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1088335168","Teléfono":"3242807752","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Centro","Barrio":"Centro","Comuna":"","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"385","Nombre Completo":"Maria Nelly Albarran Cortes","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"28545513","Teléfono":"3135099875","Inscrito en infoMIRA":"Si","InfoMIRA activo":"No","Dirección":"Centro","Barrio":"Centro","Comuna":"","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"386","Nombre Completo":"Maria Esperanza Restrepo","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"34042592","Teléfono":"3113075189","Inscrito en infoMIRA":"Si","InfoMIRA activo":"No","Dirección":"Calle 10 18-52 arcos de borgoña","Barrio":"Pinares","Comuna":"Pinares","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"387","Nombre Completo":"Andres Toro Zapata","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1087488232","Teléfono":"3234688701","Inscrito en infoMIRA":"No","InfoMIRA activo":"","Dirección":"Cl 21 n 3 - 1","Barrio":"Centro","Comuna":"Rio otun","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"388","Nombre Completo":"Aleida López Arias","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"52025197","Teléfono":"3113130574","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Mz 10 casa 7","Barrio":"Altos de Villa Mariela","Comuna":"Comuna 2","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"389","Nombre Completo":"Myriam Amaya Gómez","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"24674363","Teléfono":"3185725165","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Cra 4 3B #74","Barrio":"Bairon Gaviria","Comuna":"Del Rio","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"390","Nombre Completo":"John Jader Pineda","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"75098343","Teléfono":"3122357935","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Cra- 19#73-b 07","Barrio":"Dosquebradas","Comuna":"Centro","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"391","Nombre Completo":"Julia Rosa Marín","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"30293689","Teléfono":"3145056514","Inscrito en infoMIRA":"No","InfoMIRA activo":"","Dirección":"Calle 24b # 1b 24","Barrio":"San Jorge","Comuna":"Rio OTUN","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"392","Nombre Completo":"Mónica Patricia Jaramillo","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42149876","Teléfono":"3244320404","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle-34#15-45","Barrio":"San Nicolás","Comuna":"Centro","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"393","Nombre Completo":"Diana Beatriz Loaiza","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42068985","Teléfono":"3105857218","Inscrito en infoMIRA":"","InfoMIRA activo":"","Dirección":"Carrera 18 # 9-45","Barrio":"Pinares","Comuna":"Centro","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"394","Nombre Completo":"Mario de Jesus Galeano Montaño","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"6360146","Teléfono":"3246396946","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Vía la Florida vereda volcanes finca Varsovia","Barrio":"Vereda Volcanes","Comuna":"Vereda Volcanes la florida","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"395","Nombre Completo":"Leana María Saavedra Cerón","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"29874977","Teléfono":"3168056853","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 20 A #29-23","Barrio":"Gaviotas","Comuna":"Boston","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"396","Nombre Completo":"Yeny Marcela Barrios","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"30390664","Teléfono":"3207312748","Inscrito en infoMIRA":"Si","InfoMIRA activo":"","Dirección":"Cra 38 33-32","Barrio":"Villaverde","Comuna":"Poblado","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"397","Nombre Completo":"Sara Quiceno Barrios","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1088826234","Teléfono":"3207312748","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Cra 38 33-32","Barrio":"Villaverde","Comuna":"Poblado","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"398","Nombre Completo":"Ana Melba Escobar Carmona","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"34041483","Teléfono":"3243075605","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"La Mariana","Barrio":"La Mariana","Comuna":"","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"399","Nombre Completo":"Bibiana Paulina Chalaca Díaz","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"27252043","Teléfono":"3154418834","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Cl41 N5-10","Barrio":"Getsemani","Comuna":"Rio","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"400","Nombre Completo":"Antonio Patiño","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"4509925","Teléfono":"3206942571","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Centro","Barrio":"Centro","Comuna":"Centro","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"401","Nombre Completo":"Flor Jimenez Villa","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42059650","Teléfono":"3106506875","Inscrito en infoMIRA":"No","InfoMIRA activo":"","Dirección":"Cr 5 #28-34","Barrio":"1 de Mayo","Comuna":"Centro","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"402","Nombre Completo":"José Antonio Betancur Orozco","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"10106621","Teléfono":"3507497886","Inscrito en infoMIRA":"No","InfoMIRA activo":"","Dirección":"Mz31 Cs17","Barrio":"Remanso","Comuna":"Centro","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"403","Nombre Completo":"Gladis Herrera Ríos","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42122867","Teléfono":"3113971173","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Torre 20 apto 2042","Barrio":"Mirador de Llano grande","Comuna":"Parque Industrial","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"404","Nombre Completo":"Maria Eugenia Valencia","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"65811719","Teléfono":"3217905643","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Santiago Londoño","Barrio":"Santiago Londoño Dosquebradas","Comuna":"Comuna 2","Horario asistencia del culto":"5:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"405","Nombre Completo":"Monica Arias","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42153114","Teléfono":"3122736937","Inscrito en infoMIRA":"No","InfoMIRA activo":"","Dirección":"Cra 2 # 23 08","Barrio":"San Jorge","Comuna":"Centro","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"406","Nombre Completo":"María Irene Martinez Martinez","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"29915420","Teléfono":"3135082242","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Centro","Barrio":"Bombonera","Comuna":"","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"407","Nombre Completo":"Dayana Arias","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1004373254","Teléfono":"3156515251","Inscrito en infoMIRA":"No","InfoMIRA activo":"","Dirección":"Cra 2 # 23 08","Barrio":"San Jorge","Comuna":"Centro","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"408","Nombre Completo":"Viviana Pareja Ruiz","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1088323119","Teléfono":"3218789354","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"CLL 22 #2-44","Barrio":"Centro","Comuna":"Centro","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"409","Nombre Completo":"Hilda Inés Echeverri","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"30285930","Teléfono":"3174882892","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 34 #14-69","Barrio":"Guadalupe","Comuna":"Dosquebradas","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"410","Nombre Completo":"Brenda Gomez","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1089379562","Teléfono":"3243876729","Inscrito en infoMIRA":"No","InfoMIRA activo":"","Dirección":"Cra 2 # 23 08","Barrio":"San Jorge","Comuna":"Centro","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"411","Nombre Completo":"Luz Miriam Oquendo","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42014465","Teléfono":"3105190900","Inscrito en infoMIRA":"No","InfoMIRA activo":"","Dirección":"Av turin cra 10 43-10","Barrio":"Turin","Comuna":"Rio otun","Horario asistencia del culto":"7:00 pm","Observación":"Inscribir niño","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"412","Nombre Completo":"Juvenal Piedrahita Correa","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"10244532","Teléfono":"3127384170","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 34 #14-69","Barrio":"Guadalupe","Comuna":"Dosquebradas","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"413","Nombre Completo":"Gladys Estela Ruiz Arenas","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42081159","Teléfono":"3174213846","Inscrito en infoMIRA":"No","InfoMIRA activo":"","Dirección":"Mz 39 Cs 9","Barrio":"Samaria 2","Comuna":"Poblado","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"414","Nombre Completo":"Ubaldina Gutiérrez","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"42099093","Teléfono":"3147065278","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Manzana 1 casa 27","Barrio":"Graciela Dosquebradas","Comuna":"Uno","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"415","Nombre Completo":"Katherine Sevillano","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1088264708","Teléfono":"3008903204","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Calle 17 #3-74","Barrio":"Centro","Comuna":"","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"416","Nombre Completo":"Gloria Esperanza Cruz","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"65748767","Teléfono":"3177083786","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Cra 8 #34-61","Barrio":"Primero de febrero","Comuna":"Centro","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"417","Nombre Completo":"Milton Perez Hernandez","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"93357365","Teléfono":"3114064552","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Cra 8#33-61","Barrio":"Primero de febrero","Comuna":"Centro","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"418","Nombre Completo":"Elizabeth Trujillo López","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1088304410","Teléfono":"3105950085","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Cra 5 # 30b11","Barrio":"Centro","Comuna":"Centro","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"419","Nombre Completo":"Bertha Eugenia Echeverri.","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"43504502","Teléfono":"3104212420","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Carrera # 10 No 52-149. Tacuara club residencial.","Barrio":"Barrio playa rica","Comuna":"Playa rica","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"420","Nombre Completo":"Angela María mejia","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"40422059","Teléfono":"314 8134948","Inscrito en infoMIRA":"Si","InfoMIRA activo":"No","Dirección":"Cra 3 #24-60","Barrio":"San Jorge","Comuna":"Rio otun","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"421","Nombre Completo":"María Balbina Cardona","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"24836422","Teléfono":"301 5430496","Inscrito en infoMIRA":"No","InfoMIRA activo":"","Dirección":"Cra 3 #24-60","Barrio":"San Jorge","Comuna":"Rio otun","Horario asistencia del culto":"7:00 pm","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"422","Nombre Completo":"Consuelo Villada","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"34043350","Teléfono":"3022996969","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Cr 3 # 21 B 12","Barrio":"San Jorge","Comuna":"Río Otun","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"423","Nombre Completo":"Nathalia López","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"24965038","Teléfono":"3127583194","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Trans 10 #9-220","Barrio":"La macarena","Comuna":"Centro","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+                ,
+                {"N°":"424","Nombre Completo":"Nathalia López Velasquez","Tipo de documento":"Cédula de Ciudadanía","Número de identificación":"1088271750","Teléfono":"3127583194","Inscrito en infoMIRA":"Si","InfoMIRA activo":"Si","Dirección":"Parque Residencial Papiro","Barrio":"Antiguo j gallo","Comuna":"3","Horario asistencia del culto":"7:00 am","Observación":"","Autorización de tratamientos de datos":"Sí"}
+
+                ]
+
+        function loadJSONData() {
+            try {
+                // Extraer la columna "Nombre Completo"
+                allNames = jsonData.map(item => item['Nombre Completo']).filter(name => name && name.trim() !== '');
+                totalNamesSpan.textContent = allNames.length;
+                updateAvailableCount();
+                
+                console.log('Nombres cargados:', allNames);
+            } catch (error) {
+                console.error('Error al procesar los datos:', error);
+                nameDisplay.textContent = 'Error al procesar los nombres';
+                nameDisplay.style.color = '#ff416c';
+            }
+        }
+        
+        // Actualizar contador de nombres disponibles
+        function updateAvailableCount() {
+            const available = allNames.length - Object.keys(selectedNames).length;
+            availableCountSpan.textContent = available;
+            return available;
+        }
+        
+        // Seleccionar un nombre aleatorio
+        function selectRandomName() {
+            if (allNames.length === 0) {
+                nameDisplay.textContent = "No hay nombres disponibles";
+                return;
+            }
+            
+            const available = updateAvailableCount();
+            
+            if (available === 0) {
+                nameDisplay.textContent = "Todos los nombres han sido seleccionados";
+                allSelectedMsg.style.display = 'block';
+                return;
+            }
+            
+            // Deshabilitar botón durante la animación
+            selectBtn.disabled = true;
+            
+            // Animación de selección
+            let startTime = Date.now();
+            let remainingTime = animationTotalTime;
+            
+            clearInterval(animationInterval);
+            
+            animationInterval = setInterval(() => {
+                remainingTime = animationTotalTime - (Date.now() - startTime);
+                
+                if (remainingTime <= 0) {
+                    clearInterval(animationInterval);
+                    // Selección final
+                    const availableNames = allNames.filter(name => !selectedNames[name]);
+                    const randomIndex = Math.floor(Math.random() * availableNames.length);
+                    const selectedName = availableNames[randomIndex];
+                    
+                    // Marcar como seleccionado
+                    selectedNames[selectedName] = true;
+                    selectedCountSpan.textContent = Object.keys(selectedNames).length;
+                    updateAvailableCount();
+                    
+                    // Mostrar nombre seleccionado
+                    nameDisplay.textContent = selectedName;
+                    nameDisplay.classList.add('final-name');
+                    
+                    // Verificar si todos han sido seleccionados
+                    if (Object.keys(selectedNames).length === allNames.length) {
+                        allSelectedMsg.style.display = 'block';
+                    }
+                    
+                    // Rehabilitar botón
+                    selectBtn.disabled = false;
+                    return;
+                }
+                
+                // Mostrar nombres aleatorios durante la animación
+                const availableNames = allNames.filter(name => !selectedNames[name]);
+                const tempIndex = Math.floor(Math.random() * availableNames.length);
+                nameDisplay.textContent = availableNames[tempIndex];
+                nameDisplay.classList.remove('final-name');
+                
+            }, animationDuration);
+        }
+        
+        // Reiniciar la selección
+        function resetSelection() {
+            clearInterval(animationInterval);
+            selectedNames = {};
+            selectedCountSpan.textContent = '0';
+            updateAvailableCount();
+            nameDisplay.textContent = 'Presiona "Seleccionar" para comenzar';
+            nameDisplay.classList.remove('final-name');
+            allSelectedMsg.style.display = 'none';
+            selectBtn.disabled = false;
+        }
+        
+        // Event listeners
+        selectBtn.addEventListener('click', selectRandomName);
+        resetBtn.addEventListener('click', resetSelection);
+        
+        // Cargar datos al iniciar
+        window.addEventListener('DOMContentLoaded', loadJSONData);
+    </script>
+</body>
+</html>
